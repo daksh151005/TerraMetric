@@ -1,0 +1,626 @@
+/* ===== UNIFIED THEME SYSTEM ===== */
+/* Light Theme (Default) */
+:root {
+    /* Primary Colors */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-color: #667eea;
+    --primary-dark: #764ba2;
+    --primary-light: #a78bfa;
+
+    /* Secondary Colors */
+    --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    --secondary-color: #3b82f6;
+    --secondary-dark: #2563eb;
+
+    /* Background Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-tertiary: #f3f4f6;
+    --bg-hover: #f3f4f6;
+
+    /* Text Colors */
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-tertiary: #9ca3af;
+    --text-inverse: #ffffff;
+
+    /* Border Colors */
+    --border-color: #e5e7eb;
+    --border-light: #f3f4f6;
+
+    /* Component Specific */
+    --card-bg: #ffffff;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    --topbar-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    --topbar-text: #ffffff;
+
+    /* Category Colors */
+    --agriculture-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --residential-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    --commercial-gradient: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+
+    /* Status Colors */
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+}
+
+/* Dark Theme */
+body.dark-mode {
+    --primary-gradient: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+    --primary-color: #a78bfa;
+    --primary-dark: #c4b5fd;
+    --primary-light: #ddd6fe;
+
+    --secondary-gradient: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    --secondary-color: #60a5fa;
+    --secondary-dark: #3b82f6;
+
+    /* Background Colors */
+    --bg-primary: #1f2937;
+    --bg-secondary: #111827;
+    --bg-tertiary: #374151;
+    --bg-hover: #374151;
+
+    /* Text Colors */
+    --text-primary: #f3f4f6;
+    --text-secondary: #d1d5db;
+    --text-tertiary: #9ca3af;
+    --text-inverse: #1f2937;
+
+    /* Border Colors */
+    --border-color: #374151;
+    --border-light: #4b5563;
+
+    /* Component Specific */
+    --card-bg: #1f2937;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    --topbar-bg: linear-gradient(135deg, #0f172a 0%, #030712 100%);
+    --topbar-text: #f3f4f6;
+
+    /* Category Colors (darker tones for dark mode) */
+    --agriculture-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+    --residential-gradient: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+    --commercial-gradient: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+
+    /* Status Colors (adjusted for dark mode) */
+    --success-color: #34d399;
+    --error-color: #f87171;
+    --warning-color: #fbbf24;
+    --info-color: #60a5fa;
+}
+
+/* Night Theme - Ultra Dark */
+body.night-mode {
+    --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+    --primary-color: #a78bfa;
+    --primary-dark: #d8b4fe;
+    --primary-light: #e9d5ff;
+
+    --secondary-gradient: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    --secondary-color: #818cf8;
+    --secondary-dark: #6366f1;
+
+    /* Background Colors - Ultra Dark */
+    --bg-primary: #0f0f1f;
+    --bg-secondary: #0a0a14;
+    --bg-tertiary: #1a1a2e;
+    --bg-hover: #1a1a2e;
+
+    /* Text Colors */
+    --text-primary: #e5e7eb;
+    --text-secondary: #bfdbfe;
+    --text-tertiary: #9ca3af;
+    --text-inverse: #0f0f1f;
+
+    /* Border Colors */
+    --border-color: #1f2937;
+    --border-light: #2d3748;
+
+    /* Component Specific */
+    --card-bg: #1a1a2e;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.8);
+
+    --topbar-bg: linear-gradient(135deg, #0a0a14 0%, #000000 100%);
+    --topbar-text: #e5e7eb;
+
+    /* Category Colors (ultra dark tones) */
+    --agriculture-gradient: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+    --residential-gradient: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+    --commercial-gradient: linear-gradient(135deg, #7f1d1d 0%, #581c1c 100%);
+
+    /* Status Colors (adjusted for night mode) */
+    --success-color: #2dd4bf;
+    --error-color: #fb7185;
+    --warning-color: #fde047;
+    --info-color: #38bdf8;
+}
+
+/* ===== BASE ELEMENT STYLING ===== */
+
+html,
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Topbar */
+.topbar {
+    background: var(--topbar-bg) !important;
+    color: var(--topbar-text) !important;
+}
+
+.topbar-right {
+    color: var(--text-inverse);
+}
+
+.user-display {
+    color: var(--text-primary);
+    opacity: 0.85;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.card:hover {
+    box-shadow: var(--card-shadow-hover) !important;
+}
+
+/* Buttons */
+.btn {
+    background: var(--secondary-gradient) !important;
+    color: var(--text-inverse) !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+.btn.secondary {
+    background: var(--bg-tertiary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.btn.secondary:hover {
+    background: var(--bg-hover) !important;
+}
+
+.btn.ghost {
+    background: transparent !important;
+    border: 1.5px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.btn.ghost:hover {
+    background: var(--bg-tertiary) !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary-color) !important;
+    outline: none;
+}
+
+input::placeholder {
+    color: var(--text-tertiary) !important;
+}
+
+/* Text Elements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+}
+
+a {
+    color: var(--primary-color);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* Modals */
+.modal {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===== LOGIN PAGE SPECIFIC ===== */
+
+.login-container {
+    background: var(--bg-primary) !important;
+}
+
+.login-form {
+    background: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+.form-group {
+    color: var(--text-primary) !important;
+}
+
+.form-group label {
+    color: var(--text-primary) !important;
+}
+
+.error-message {
+    color: var(--error-color) !important;
+}
+
+.success-message {
+    color: var(--success-color) !important;
+}
+
+/* Tab Styling */
+.login-tabs {
+    border-bottom: 2px solid var(--border-color) !important;
+}
+
+.login-tab {
+    color: var(--text-secondary) !important;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.login-tab.active {
+    color: var(--primary-color) !important;
+    border-bottom-color: var(--primary-color) !important;
+}
+
+/* ===== INDEX PAGE (MAP) SPECIFIC ===== */
+
+#sidebar {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-right: 1px solid var(--border-color) !important;
+}
+
+#sidebar h3 {
+    color: var(--text-primary) !important;
+}
+
+#map {
+    background-color: var(--bg-secondary) !important;
+}
+
+#Suggestions {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+#Suggestions li {
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+#Suggestions li:hover {
+    background-color: var(--bg-hover) !important;
+}
+
+/* ===== DASHBOARD SPECIFIC ===== */
+
+.dashboard-container {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.dashboard-header h1 {
+    color: var(--text-primary) !important;
+}
+
+.stat-card {
+    background: var(--primary-gradient) !important;
+    color: var(--text-inverse) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card.agriculture {
+    background: var(--agriculture-gradient) !important;
+}
+
+.stat-card.residential {
+    background: var(--residential-gradient) !important;
+}
+
+.stat-card.commercial {
+    background: var(--commercial-gradient) !important;
+}
+
+.chart-container {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.table-container {
+    background-color: var(--card-bg) !important;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--card-shadow) !important;
+    overflow-x: auto;
+}
+
+.table-container h3 {
+    color: var(--text-primary) !important;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    background-color: var(--bg-tertiary) !important;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid var(--border-color) !important;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+table tbody tr:hover {
+    background-color: var(--bg-hover) !important;
+}
+
+.stats-table {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+.stats-table thead {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid var(--border-color) !important;
+}
+
+.stats-table tbody tr {
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.stats-table tbody tr:hover {
+    background-color: var(--bg-hover) !important;
+}
+
+.stats-table td {
+    color: var(--text-primary) !important;
+}
+
+.refresh-btn {
+    background: var(--secondary-color) !important;
+    color: var(--text-inverse) !important;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+    background: var(--secondary-dark) !important;
+    transform: translateY(-2px);
+}
+
+/* ===== METRIC CARDS ===== */
+
+.metric-card {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-primary) !important;
+    border-left: 4px solid var(--primary-color) !important;
+    box-shadow: var(--card-shadow) !important;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover) !important;
+}
+
+.metric-card.metric-total {
+    border-left-color: var(--info-color) !important;
+    background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%) !important;
+}
+
+.metric-card.metric-area {
+    border-left-color: var(--success-color) !important;
+}
+
+.metric-card.metric-avg {
+    border-left-color: var(--warning-color) !important;
+}
+
+.metric-card.metric-largest {
+    border-left-color: var(--error-color) !important;
+}
+
+.metric-label {
+    color: var(--text-secondary) !important;
+}
+
+.metric-value {
+    color: var(--text-primary) !important;
+}
+
+/* ===== LEAFLET MAP ADJUSTMENTS ===== */
+
+body.dark-mode .leaflet-control {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .leaflet-control-attribution {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-secondary) !important;
+}
+
+body.dark-mode .leaflet-bar a {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .leaflet-bar a:hover {
+    background-color: var(--bg-hover) !important;
+}
+
+body.dark-mode .leaflet-popup-content {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .leaflet-popup-content-wrapper {
+    background-color: var(--card-bg) !important;
+}
+
+body.dark-mode .leaflet-popup-tip {
+    background-color: var(--card-bg) !important;
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+
+body.dark-mode ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+}
+
+/* ===== ANIMATIONS & TRANSITIONS ===== */
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ===== DIALOG & POPUP ADJUSTMENTS ===== */
+
+.popup-content {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+body.night-mode .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+}
+
+/* ===== NIGHT MODE SPECIFIC LEAFLET ADJUSTMENTS ===== */
+
+body.night-mode .leaflet-control {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+body.night-mode .leaflet-control-attribution {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-secondary) !important;
+}
+
+body.night-mode .leaflet-bar a {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.night-mode .leaflet-bar a:hover {
+    background-color: var(--bg-hover) !important;
+}
+
+body.night-mode .leaflet-popup-content {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+body.night-mode .leaflet-popup-content-wrapper {
+    background-color: var(--card-bg) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+}
+
+body.night-mode .leaflet-popup-tip {
+    background-color: var(--card-bg) !important;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+
+@media (max-width: 768px) {
+    #sidebar {
+        background-color: var(--card-bg) !important;
+        border-right: 1px solid var(--border-color) !important;
+    }
+
+    .modal {
+        background-color: var(--card-bg) !important;
+    }
+}

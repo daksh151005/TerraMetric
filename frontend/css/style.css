@@ -1,0 +1,538 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Topbar */
+.topbar {
+    height: 64px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.topbar .brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 22px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.user-display {
+    opacity: 0.85;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn.ghost {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn.small {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+/* Center layout for small pages */
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 56px);
+    padding: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.2);
+    max-width: 900px;
+    width: 100%;
+}
+
+.muted {
+    color: #6b7280
+}
+
+.cards {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px
+}
+
+.stat-card {
+    background: linear-gradient(180deg, #111827, #0b1220);
+    color: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    flex: 1
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 700
+}
+
+.stat-label {
+    opacity: 0.85;
+    margin-top: 6px
+}
+
+#app {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    height: calc(100vh - 64px);
+}
+
+/* Sidebar */
+
+#sidebar {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #1e293b;
+    padding: 24px;
+    overflow-y: auto;
+    border-right: 1px solid #e2e8f0;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+#sidebar h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#sidebar h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 18px;
+    margin-bottom: 12px;
+}
+
+#sidebar input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: white;
+    color: #1e293b;
+}
+
+#sidebar input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+#sidebar button {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#sidebar hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 18px 0;
+}
+
+#suggestions {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 12px 0;
+    max-height: 150px;
+    overflow-y: auto;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+#suggestions li {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #f1f5f9;
+    transition: all 0.2s ease;
+}
+
+#suggestions li:hover {
+    background: #eff6ff;
+    color: #1e40af;
+    font-weight: 500;
+}
+
+#suggestions li:last-child {
+    border-bottom: none;
+}
+
+#sidebar .muted {
+    color: #64748b;
+    font-size: 13px;
+}
+
+#map {
+    height: calc(100vh - 64px);
+    width: 100%;
+    z-index: 1;
+}
+
+/* Plot label */
+
+.plot-label {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #7f1d1d;
+    font-weight: 600;
+    font-size: 12px;
+    color: white;
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.3);
+}
+
+/* Popup overlay */
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease;
+}
+
+.popup.show {
+    display: flex !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#ownerPopup {
+    position: fixed;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 9999 !important;
+    backdrop-filter: blur(4px) !important;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#ownerPopup.show {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.popupBox {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    color: #1e293b;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.popupBox h3 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.popupBox label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.popupBox input,
+.popupBox select {
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1e293b;
+    background: white;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.popupBox input:focus,
+.popupBox select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.popupBox button {
+    padding: 11px 16px;
+    margin-right: 10px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    width: calc(50% - 5px);
+}
+
+.popupBox button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+}
+
+.popupBox button:last-child {
+    background: #e2e8f0;
+    color: #475569;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-right: 0;
+}
+
+.popupBox button:last-child:hover {
+    background: #cbd5e1;
+}
+
+.plotItem {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.plotItem:hover {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+.boundary-label {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    border: 1px solid #d97706;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    box-shadow: 0 2px 4px rgba(217, 119, 6, 0.3);
+}
+
+/* Login styles */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-card h2 {
+    margin: 0 0 12px 0;
+    font-size: 28px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.login-card p {
+    margin: 0 0 28px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.form-control {
+    margin-bottom: 18px
+}
+
+.form-control label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #475569;
+    font-size: 14px;
+}
+
+.form-control input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 14px;
+    color: #1e293b;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-control input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.remember {
+    font-size: 13px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+}
+
+.remember input {
+    margin-right: 8px;
+}
+
+.error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: -8px;
+    margin-bottom: 12px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-right: 12px;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+@media (max-width: 768px) {
+    .cards {
+        flex-direction: column
+    }
+
+    #app {
+        grid-template-columns: 1fr
+    }
+
+    #sidebar {
+        padding: 16px;
+    }
+
+    .popupBox {
+        width: 90%;
+        max-width: 380px;
+    }
+
+    .login-card {
+        width: 90%;
+        padding: 32px 20px;
+    }
+}

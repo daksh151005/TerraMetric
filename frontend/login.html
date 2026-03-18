@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraMetric - Login</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            color: #667eea;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Login Tabs */
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            bottom: -2px;
+        }
+
+        .tab-btn:hover {
+            color: #667eea;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        /* Login Forms */
+        .login-form {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .login-form h3 {
+            font-size: 18px;
+            color: #1f2937;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #10b981;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border: 2px solid #e5e7eb;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- Theme Toggle Button -->
+        <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+            <button class="btn secondary" onclick="window.ThemeManager.toggle(); window.ThemeManager.update();"
+                data-theme-toggle style="padding: 8px 16px; font-size: 14px; min-width: 100px;">
+                🌙 Dark
+            </button>
+        </div>
+
+        <div class="logo">
+            <h1>TerraMetric</h1>
+            <p>Land Management System</p>
+        </div>
+
+        <!-- LOGIN TYPE TABS -->
+        <div class="login-tabs">
+            <button class="tab-btn active" id="userTabBtn" onclick="switchLoginType('user', event)">
+                👤 User Login
+            </button>
+            <button class="tab-btn" id="adminTabBtn" onclick="switchLoginType('admin', event)">
+                🔐 Admin Login
+            </button>
+        </div>
+
+        <!-- USER LOGIN FORM -->
+        <form id="userLoginForm" class="login-form active" onsubmit="handleUserLogin(event)">
+            <h3>Login to Your Account</h3>
+            <div class="form-group">
+                <label for="userEmail">Email Address</label>
+                <input type="email" id="userEmail" placeholder="Enter your email" required>
+                <div class="error-message" id="userEmailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="userPassword">Password</label>
+                <input type="password" id="userPassword" placeholder="Enter your password" required>
+                <div class="error-message" id="userPasswordError"></div>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
+            </div>
+
+            <div class="loading" id="userLoading">
+                <span class="spinner"></span>
+                <span>Logging in...</span>
+            </div>
+
+            <button type="submit" class="btn-login" id="userLoginBtn">User Login</button>
+
+            <div class="error-message" id="userGeneralError"></div>
+            <div class="success-message" id="userSuccessMessage"></div>
+        </form>
+
+        <!-- ADMIN LOGIN FORM -->
+        <form id="adminLoginForm" class="login-form" onsubmit="handleAdminLogin(event)">
+            <h3>Admin Login</h3>
+            <div class="form-group">
+                <label for="adminEmail">Admin Email</label>
+                <input type="email" id="adminEmail" placeholder="Enter admin email" required>
+                <div class="error-message" id="adminEmailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                <div class="error-message" id="adminPasswordError"></div>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
+            </div>
+
+            <div class="loading" id="adminLoading">
+                <span class="spinner"></span>
+                <span>Logging in...</span>
+            </div>
+
+            <button type="submit" class="btn-login" id="adminLoginBtn">Admin Login</button>
+
+            <div class="error-message" id="adminGeneralError"></div>
+            <div class="success-message" id="adminSuccessMessage"></div>
+        </form>
+
+        <div class="signup-link" id="userSignupLink">
+            Don't have an account? <a href="#" onclick="toggleSignupModal(event)">Sign up</a>
+        </div>
+        <div class="signup-link" id="adminSignupLink" style="display: none;">
+            Need admin access? <a href="#" onclick="toggleAdminSignupModal(event)">Register as Admin</a>
+        </div>
+    </div>
+
+    <!-- FORGOT PASSWORD MODAL -->
+    <div id="forgotPasswordModal" class="forgot-password-modal">
+        <div class="forgot-password-content">
+            <h2>Reset Your Password</h2>
+            <p>Select your account type to reset your password</p>
+
+            <!-- Tab Selection -->
+            <div class="forgot-password-tabs">
+                <button class="forgot-password-tab active" onclick="switchForgotPasswordTab('user', event)">
+                    👤 User Account
+                </button>
+                <button class="forgot-password-tab" onclick="switchForgotPasswordTab('admin', event)">
+                    🔐 Admin Account
+                </button>
+            </div>
+
+            <!-- USER FORGOT PASSWORD FORM -->
+            <form id="userForgotPasswordForm" class="forgot-password-form active"
+                onsubmit="handleUserForgotPassword(event)">
+                <div id="userForgotStep1">
+                    <div class="form-group">
+                        <label for="forgotUserEmail">Email Address</label>
+                        <input type="email" id="forgotUserEmail" placeholder="Enter your registered email" required>
+                        <div class="error-message" id="forgotUserEmailError"></div>
+                    </div>
+
+                    <div class="info-message">
+                        ℹ️ We'll send a verification code to your email
+                    </div>
+
+                    <button type="button" class="btn-login" onclick="sendUserPasswordReset(event)">
+                        Send Reset Code
+                    </button>
+                </div>
+
+                <div id="userForgotStep2" style="display: none;">
+                    <div class="info-message">
+                        ✓ Code sent to your email. Enter it below.
+                    </div>
+
+                    <div class="form-group">
+                        <label>Verification Code (6 digits)</label>
+                        <div class="otp-inputs" id="userOtpContainer">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="0">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="5">
+                        </div>
+                        <div class="error-message" id="userOtpError"></div>
+                    </div>
+
+                    <div class="resend-timer" id="userResendTimer" style="display: none;">
+                        Resend code in <span id="userTimerCount">60</span>s
+                    </div>
+
+                    <button type="button" class="btn-secondary" id="userResendBtn" onclick="resendUserCode(event)"
+                        style="display: none;">
+                        Resend Code
+                    </button>
+
+                    <button type="button" class="btn-login" onclick="verifyUserCode(event)">
+                        Verify Code
+                    </button>
+                </div>
+
+                <div id="userForgotStep3" style="display: none;">
+                    <div class="form-group">
+                        <label for="userNewPassword">New Password</label>
+                        <input type="password" id="userNewPassword" placeholder="Enter new password (min 6 chars)"
+                            required>
+                        <div class="error-message" id="userNewPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userConfirmNewPassword">Confirm Password</label>
+                        <input type="password" id="userConfirmNewPassword" placeholder="Confirm new password" required>
+                        <div class="error-message" id="userConfirmNewPasswordError"></div>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        Reset Password
+                    </button>
+                </div>
+
+                <div class="error-message" id="userForgotGeneralError"></div>
+                <div class="success-message-box" id="userForgotSuccess" style="display: none;">
+                    <div class="success-checkmark">✓</div>
+                    <strong>Password Reset Successfully!</strong>
+                    <p>Redirecting to login...</p>
+                </div>
+            </form>
+
+            <!-- ADMIN FORGOT PASSWORD FORM -->
+            <form id="adminForgotPasswordForm" class="forgot-password-form" onsubmit="handleAdminForgotPassword(event)">
+                <div id="adminForgotStep1">
+                    <div class="form-group">
+                        <label for="forgotAdminEmail">Admin Email Address</label>
+                        <input type="email" id="forgotAdminEmail" placeholder="Enter your registered admin email"
+                            required>
+                        <div class="error-message" id="forgotAdminEmailError"></div>
+                    </div>
+
+                    <div class="info-message">
+                        ℹ️ We'll send a verification code to your email
+                    </div>
+
+                    <button type="button" class="btn-login" onclick="sendAdminPasswordReset(event)">
+                        Send Reset Code
+                    </button>
+                </div>
+
+                <div id="adminForgotStep2" style="display: none;">
+                    <div class="info-message">
+                        ✓ Code sent to your email. Enter it below.
+                    </div>
+
+                    <div class="form-group">
+                        <label>Verification Code (6 digits)</label>
+                        <div class="otp-inputs" id="adminOtpContainer">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="0">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" onkeyup="moveToNext(event)"
+                                data-index="5">
+                        </div>
+                        <div class="error-message" id="adminOtpError"></div>
+                    </div>
+
+                    <div class="resend-timer" id="adminResendTimer" style="display: none;">
+                        Resend code in <span id="adminTimerCount">60</span>s
+                    </div>
+
+                    <button type="button" class="btn-secondary" id="adminResendBtn" onclick="resendAdminCode(event)"
+                        style="display: none;">
+                        Resend Code
+                    </button>
+
+                    <button type="button" class="btn-login" onclick="verifyAdminCode(event)">
+                        Verify Code
+                    </button>
+                </div>
+
+                <div id="adminForgotStep3" style="display: none;">
+                    <div class="form-group">
+                        <label for="adminNewPassword">New Password</label>
+                        <input type="password" id="adminNewPassword" placeholder="Enter new password (min 6 chars)"
+                            required>
+                        <div class="error-message" id="adminNewPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminConfirmNewPassword">Confirm Password</label>
+                        <input type="password" id="adminConfirmNewPassword" placeholder="Confirm new password" required>
+                        <div class="error-message" id="adminConfirmNewPasswordError"></div>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        Reset Password
+                    </button>
+                </div>
+
+                <div class="error-message" id="adminForgotGeneralError"></div>
+                <div class="success-message-box" id="adminForgotSuccess" style="display: none;">
+                    <div class="success-checkmark">✓</div>
+                    <strong>Password Reset Successfully!</strong>
+                    <p>Redirecting to login...</p>
+                </div>
+            </form>
+
+            <div class="forgot-password-actions">
+                <button type="button" class="btn-secondary" onclick="closeForgotPasswordModal()">
+                    Back to Login
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create User Account</h2>
+                <button class="close-btn" onclick="toggleSignupModal()"
+                    style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupFullName">Full Name</label>
+                    <input type="text" id="signupFullName" placeholder="Enter your full name" required>
+                    <div class="error-message" id="fullNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                    <div class="error-message" id="signupEmailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" placeholder="Enter your phone (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="At least 6 characters" required>
+                    <div class="error-message" id="signupPasswordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm password" required>
+                    <div class="error-message" id="signupConfirmError"></div>
+                </div>
+
+                <div class="loading" id="signupLoading" style="display: none;">
+                    <span class="spinner"></span>
+                    <span>Creating account...</span>
+                </div>
+
+                <button type="submit" class="btn-login" id="signupBtn">Create Account</button>
+
+                <div class="error-message" id="signupGeneralError"></div>
+                <div class="success-message" id="signupSuccessMessage"></div>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px; color: #666;">
+                Already have an account? <a href="#" onclick="toggleSignupModal(event)"
+                    style="color: #667eea; text-decoration: none; font-weight: 600;">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN SIGNUP MODAL -->
+    <div id="adminSignupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Registration</h2>
+                <button class="close-btn" onclick="toggleAdminSignupModal()"
+                    style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+
+            <form id="adminSignupForm" onsubmit="handleAdminSignup(event)">
+                <div class="form-group">
+                    <label for="adminSignupFullName">Full Name</label>
+                    <input type="text" id="adminSignupFullName" placeholder="Enter your full name" required>
+                    <div class="error-message" id="adminFullNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminSignupEmail">Admin Email</label>
+                    <input type="email" id="adminSignupEmail" placeholder="Enter your email" required>
+                    <div class="error-message" id="adminSignupEmailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminSignupPhone">Phone Number</label>
+                    <input type="tel" id="adminSignupPhone" placeholder="Enter your phone (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminSignupDept">Department</label>
+                    <input type="text" id="adminSignupDept" placeholder="e.g., Management, Operations" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminSignupPassword">Password</label>
+                    <input type="password" id="adminSignupPassword" placeholder="At least 6 characters" required>
+                    <div class="error-message" id="adminSignupPasswordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminSignupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="adminSignupConfirmPassword" placeholder="Confirm password" required>
+                    <div class="error-message" id="adminSignupConfirmError"></div>
+                </div>
+
+                <div class="loading" id="adminSignupLoading" style="display: none;">
+                    <span class="spinner"></span>
+                    <span>Creating admin account...</span>
+                </div>
+
+                <button type="submit" class="btn-login" id="adminSignupBtn">Create Admin Account</button>
+
+                <div class="error-message" id="adminSignupGeneralError"></div>
+                <div class="success-message" id="adminSignupSuccessMessage"></div>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px; color: #666;">
+                Already an admin? <a href="#" onclick="toggleAdminSignupModal(event)"
+                    style="color: #667eea; text-decoration: none; font-weight: 600;">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STYLES FOR MODAL -->
+    <style>
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #1f2937;
+            font-size: 24px;
+        }
+
+        .close-btn {
+            color: #999;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        /* Forgot Password Modal */
+        .forgot-password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .forgot-password-modal.active {
+            display: flex;
+        }
+
+        .forgot-password-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .forgot-password-content h2 {
+            color: #1f2937;
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .forgot-password-content p {
+            color: #6b7280;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .forgot-password-steps {
+            background: #f3f4f6;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .forgot-password-steps strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+
+        .forgot-password-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .forgot-password-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            bottom: -2px;
+        }
+
+        .forgot-password-tab:hover {
+            color: #667eea;
+        }
+
+        .forgot-password-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .forgot-password-form {
+            display: none;
+        }
+
+        .forgot-password-form.active {
+            display: block;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            padding: 0;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .otp-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .forgot-password-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 12px;
+            background: #f3f4f6;
+            color: #374151;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-reset {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-reset:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .resend-timer {
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .success-checkmark {
+            text-align: center;
+            font-size: 48px;
+            margin: 20px 0;
+        }
+
+        .success-message-box {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .info-message {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+    </style>
+
+    <script>
+        // API Base URLs
+        const API_USER_URL = 'http://localhost:8080/api/users';
+        const API_ADMIN_URL = 'http://localhost:8080/api/admins';
+
+        // Demo credentials for testing
+        const DEMO_USER = {
+            email: 'demo@terrametric.com',
+            password: 'demo123',
+            name: 'Demo User'
+        };
+
+        const DEMO_ADMIN = {
+            email: 'admin@example.com',
+            password: 'admin123',
+            name: 'Admin User'
+        };
+
+        // Switch between User and Admin login tabs
+        function switchLoginType(type, event) {
+            event.preventDefault();
+
+            // Update active tab buttons
+            document.getElementById('userTabBtn').classList.toggle('active', type === 'user');
+            document.getElementById('adminTabBtn').classList.toggle('active', type === 'admin');
+
+            // Update active forms
+            document.getElementById('userLoginForm').classList.toggle('active', type === 'user');
+            document.getElementById('adminLoginForm').classList.toggle('active', type === 'admin');
+
+            // Update signup links
+            document.getElementById('userSignupLink').style.display = type === 'user' ? 'block' : 'none';
+            document.getElementById('adminSignupLink').style.display = type === 'admin' ? 'block' : 'none';
+
+            // Clear errors when switching
+            clearUserErrors();
+            clearAdminErrors();
+        }
+
+        // USER LOGIN HANDLER
+        function handleUserLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('userEmail').value.trim();
+            const password = document.getElementById('userPassword').value;
+            const loading = document.getElementById('userLoading');
+            const loginBtn = document.getElementById('userLoginBtn');
+            const generalError = document.getElementById('userGeneralError');
+
+            clearUserErrors();
+
+            // Validation
+            if (!email) {
+                showUserError('userEmailError', 'Email is required');
+                return;
+            }
+
+            if (!password) {
+                showUserError('userPasswordError', 'Password is required');
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'flex';
+            loginBtn.disabled = true;
+
+            // Try backend login
+            fetch(`${API_USER_URL}/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Store user session from database
+                        localStorage.setItem('currentUser', JSON.stringify({
+                            userId: data.userId,
+                            email: data.email,
+                            name: data.name,
+                            role: 'user',
+                            loginTime: new Date().toISOString()
+                        }));
+
+                        // Redirect to map
+                        window.location.href = 'index.html';
+                    } else {
+                        // If database login fails, try demo credentials
+                        if (email === DEMO_USER.email && password === DEMO_USER.password) {
+                            localStorage.setItem('currentUser', JSON.stringify({
+                                email: email,
+                                name: DEMO_USER.name,
+                                role: 'user',
+                                loginTime: new Date().toISOString()
+                            }));
+                            window.location.href = 'index.html';
+                        } else {
+                            generalError.textContent = data.message || 'Invalid email or password';
+                            generalError.style.display = 'block';
+                            loading.style.display = 'none';
+                            loginBtn.disabled = false;
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Login error:', error);
+                    // Fallback to demo credentials if backend is down
+                    if (email === DEMO_USER.email && password === DEMO_USER.password) {
+                        localStorage.setItem('currentUser', JSON.stringify({
+                            email: email,
+                            name: DEMO_USER.name,
+                            role: 'user',
+                            loginTime: new Date().toISOString()
+                        }));
+                        window.location.href = 'index.html';
+                    } else {
+                        generalError.textContent = 'Network error. Please check backend is running.';
+                        generalError.style.display = 'block';
+                        loading.style.display = 'none';
+                        loginBtn.disabled = false;
+                    }
+                });
+        }
+
+        // ADMIN LOGIN HANDLER
+        function handleAdminLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const loading = document.getElementById('adminLoading');
+            const loginBtn = document.getElementById('adminLoginBtn');
+            const generalError = document.getElementById('adminGeneralError');
+
+            clearAdminErrors();
+
+            // Validation
+            if (!email) {
+                showAdminError('adminEmailError', 'Email is required');
+                return;
+            }
+
+            if (!password) {
+                showAdminError('adminPasswordError', 'Password is required');
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'flex';
+            loginBtn.disabled = true;
+
+            // Try backend login
+            fetch(`${API_ADMIN_URL}/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Store admin session from database
+                        localStorage.setItem('currentUser', JSON.stringify({
+                            adminId: data.adminId,
+                            email: data.email,
+                            name: data.name,
+                            role: 'admin',
+                            department: data.department,
+                            loginTime: new Date().toISOString()
+                        }));
+
+                        // Redirect to admin dashboard
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        // If database login fails, try demo credentials
+                        if (email === DEMO_ADMIN.email && password === DEMO_ADMIN.password) {
+                            localStorage.setItem('currentUser', JSON.stringify({
+                                email: email,
+                                name: DEMO_ADMIN.name,
+                                role: 'admin',
+                                loginTime: new Date().toISOString()
+                            }));
+                            window.location.href = 'dashboard.html';
+                        } else {
+                            generalError.textContent = data.message || 'Invalid email or password';
+                            generalError.style.display = 'block';
+                            loading.style.display = 'none';
+                            loginBtn.disabled = false;
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Admin login error:', error);
+                    // Fallback to demo credentials if backend is down
+                    if (email === DEMO_ADMIN.email && password === DEMO_ADMIN.password) {
+                        localStorage.setItem('currentUser', JSON.stringify({
+                            email: email,
+                            name: DEMO_ADMIN.name,
+                            role: 'admin',
+                            loginTime: new Date().toISOString()
+                        }));
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        generalError.textContent = 'Network error. Please check backend is running.';
+                        generalError.style.display = 'block';
+                        loading.style.display = 'none';
+                        loginBtn.disabled = false;
+                    }
+                });
+        }
+
+        // Clear User Errors
+        function clearUserErrors() {
+            ['userEmailError', 'userPasswordError', 'userGeneralError'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+
+        // Show User Error
+        function showUserError(id, message) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = message;
+                el.style.display = 'block';
+            }
+        }
+
+        // Clear Admin Errors
+        function clearAdminErrors() {
+            ['adminEmailError', 'adminPasswordError', 'adminGeneralError'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+
+        // Show Admin Error
+        function showAdminError(id, message) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = message;
+                el.style.display = 'block';
+            }
+        }
+
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            const modal = document.getElementById('forgotPasswordModal');
+            modal.classList.add('active');
+
+            // Reset to user tab
+            switchForgotPasswordTab('user', event);
+        }
+
+        // Switch tabs in forgot password modal
+        function switchForgotPasswordTab(type, event) {
+            if (event) event.preventDefault();
+
+            // Update active tabs
+            const tabs = document.querySelectorAll('.forgot-password-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update active forms
+            document.getElementById('userForgotPasswordForm').classList.remove('active');
+            document.getElementById('adminForgotPasswordForm').classList.remove('active');
+
+            if (type === 'user') {
+                document.getElementById('userForgotPasswordForm').classList.add('active');
+            } else {
+                document.getElementById('adminForgotPasswordForm').classList.add('active');
+            }
+
+            // Clear errors
+            clearForgotPasswordErrors();
+        }
+
+        // Close forgot password modal
+        function closeForgotPasswordModal() {
+            const modal = document.getElementById('forgotPasswordModal');
+            modal.classList.remove('active');
+            clearForgotPasswordErrors();
+            resetForgotPasswordForms();
+        }
+
+        // Clear all forgot password errors
+        function clearForgotPasswordErrors() {
+            ['forgotUserEmailError', 'userOtpError', 'userNewPasswordError', 'userConfirmNewPasswordError', 'userForgotGeneralError',
+                'forgotAdminEmailError', 'adminOtpError', 'adminNewPasswordError', 'adminConfirmNewPasswordError', 'adminForgotGeneralError'
+            ].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+
+        // Reset forgot password forms
+        function resetForgotPasswordForms() {
+            ['userForgotPasswordForm', 'adminForgotPasswordForm'].forEach(id => {
+                const form = document.getElementById(id);
+                if (form) {
+                    form.reset();
+                    // Reset steps
+                    form.querySelectorAll('[id$="ForgotStep1"]').forEach(el => el.style.display = 'block');
+                    form.querySelectorAll('[id$="ForgotStep2"]').forEach(el => el.style.display = 'none');
+                    form.querySelectorAll('[id$="ForgotStep3"]').forEach(el => el.style.display = 'none');
+                    form.querySelectorAll('[id$="ForgotSuccess"]').forEach(el => el.style.display = 'none');
+                }
+            });
+        }
+
+        // Store verification codes temporarily (in production, these would come from backend)
+        let resetCodes = {
+            user: null,
+            admin: null
+        };
+
+        // Send user password reset code
+        function sendUserPasswordReset(event) {
+            event.preventDefault();
+            const email = document.getElementById('forgotUserEmail').value.trim();
+            const emailError = document.getElementById('forgotUserEmailError');
+            const generalError = document.getElementById('userForgotGeneralError');
+
+            emailError.style.display = 'none';
+            generalError.style.display = 'none';
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.textContent = 'Please enter a valid email';
+                emailError.style.display = 'block';
+                return;
+            }
+
+            // Generate a demo code (in production, backend would send email with code)
+            const code = Math.random().toString().slice(2, 8);
+            resetCodes.user = code;
+
+            console.log('Demo Mode: Password reset code for', email, ':', code);
+
+            // Show step 2
+            document.getElementById('userForgotStep1').style.display = 'none';
+            document.getElementById('userForgotStep2').style.display = 'block';
+            startResendTimer('user');
+
+            // Show success message
+            const infoMsg = document.querySelector('#userForgotStep2 .info-message');
+            if (infoMsg) {
+                infoMsg.innerHTML = `<strong>Demo Mode:</strong> Code sent to ${email}. Test code: <strong>${code}</strong>`;
+            }
+        }
+
+        // Send admin password reset code
+        function sendAdminPasswordReset(event) {
+            event.preventDefault();
+            const email = document.getElementById('forgotAdminEmail').value.trim();
+            const emailError = document.getElementById('forgotAdminEmailError');
+            const generalError = document.getElementById('adminForgotGeneralError');
+
+            emailError.style.display = 'none';
+            generalError.style.display = 'none';
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.textContent = 'Please enter a valid email';
+                emailError.style.display = 'block';
+                return;
+            }
+
+            // Generate a demo code
+            const code = Math.random().toString().slice(2, 8);
+            resetCodes.admin = code;
+
+            console.log('Demo Mode: Password reset code for', email, ':', code);
+
+            // Show step 2
+            document.getElementById('adminForgotStep1').style.display = 'none';
+            document.getElementById('adminForgotStep2').style.display = 'block';
+            startResendTimer('admin');
+
+            // Show success message
+            const infoMsg = document.querySelector('#adminForgotStep2 .info-message');
+            if (infoMsg) {
+                infoMsg.innerHTML = `<strong>Demo Mode:</strong> Code sent to ${email}. Test code: <strong>${code}</strong>`;
+            }
+        }
+
+        // Move to next OTP input
+        function moveToNext(event) {
+            const input = event.target;
+            if (input.value && event.key !== 'Backspace') {
+                const nextInput = input.nextElementSibling;
+                if (nextInput && nextInput.classList.contains('otp-input')) {
+                    nextInput.focus();
+                }
+            } else if (event.key === 'Backspace' && !input.value) {
+                const prevInput = input.previousElementSibling;
+                if (prevInput && prevInput.classList.contains('otp-input')) {
+                    prevInput.focus();
+                }
+            }
+        }
+
+        // Get OTP value
+        function getOtpValue(containerId) {
+            const container = document.getElementById(containerId);
+            return Array.from(container.querySelectorAll('.otp-input'))
+                .map(input => input.value)
+                .join('');
+        }
+
+        // Clear OTP inputs
+        function clearOtpInputs(containerId) {
+            const container = document.getElementById(containerId);
+            container.querySelectorAll('.otp-input').forEach(input => input.value = '');
+        }
+
+        // Verify user code
+        function verifyUserCode(event) {
+            event.preventDefault();
+            const otpValue = getOtpValue('userOtpContainer');
+            const otpError = document.getElementById('userOtpError');
+
+            otpError.style.display = 'none';
+
+            if (!otpValue || otpValue.length !== 6) {
+                otpError.textContent = 'Please enter a valid 6-digit code';
+                otpError.style.display = 'block';
+                return;
+            }
+
+            if (otpValue !== resetCodes.user) {
+                otpError.textContent = 'Invalid verification code';
+                otpError.style.display = 'block';
+                return;
+            }
+
+            // Show step 3
+            document.getElementById('userForgotStep2').style.display = 'none';
+            document.getElementById('userForgotStep3').style.display = 'block';
+        }
+
+        // Verify admin code
+        function verifyAdminCode(event) {
+            event.preventDefault();
+            const otpValue = getOtpValue('adminOtpContainer');
+            const otpError = document.getElementById('adminOtpError');
+
+            otpError.style.display = 'none';
+
+            if (!otpValue || otpValue.length !== 6) {
+                otpError.textContent = 'Please enter a valid 6-digit code';
+                otpError.style.display = 'block';
+                return;
+            }
+
+            if (otpValue !== resetCodes.admin) {
+                otpError.textContent = 'Invalid verification code';
+                otpError.style.display = 'block';
+                return;
+            }
+
+            // Show step 3
+            document.getElementById('adminForgotStep2').style.display = 'none';
+            document.getElementById('adminForgotStep3').style.display = 'block';
+        }
+
+        // Resend user code
+        function resendUserCode(event) {
+            event.preventDefault();
+            clearOtpInputs('userOtpContainer');
+            const code = Math.random().toString().slice(2, 8);
+            resetCodes.user = code;
+            console.log('New code:', code);
+
+            const infoMsg = document.querySelector('#userForgotStep2 .info-message');
+            infoMsg.innerHTML = `<strong>Demo Mode:</strong> New code sent. Test code: <strong>${code}</strong>`;
+
+            startResendTimer('user');
+        }
+
+        // Resend admin code
+        function resendAdminCode(event) {
+            event.preventDefault();
+            clearOtpInputs('adminOtpContainer');
+            const code = Math.random().toString().slice(2, 8);
+            resetCodes.admin = code;
+            console.log('New code:', code);
+
+            const infoMsg = document.querySelector('#adminForgotStep2 .info-message');
+            infoMsg.innerHTML = `<strong>Demo Mode:</strong> New code sent. Test code: <strong>${code}</strong>`;
+
+            startResendTimer('admin');
+        }
+
+        // Start resend timer
+        function startResendTimer(type) {
+            const resendBtn = document.getElementById(`${type}ResendBtn`);
+            const timerEl = document.getElementById(`${type}ResendTimer`);
+            const timerCount = document.getElementById(`${type}TimerCount`);
+
+            if (!resendBtn || !timerEl) return;
+
+            let timeLeft = 60;
+            resendBtn.style.display = 'none';
+            timerEl.style.display = 'block';
+
+            const interval = setInterval(() => {
+                timeLeft--;
+                timerCount.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    resendBtn.style.display = 'block';
+                    timerEl.style.display = 'none';
+                }
+            }, 1000);
+        }
+
+        // Handle user password reset
+        function handleUserForgotPassword(event) {
+            event.preventDefault();
+
+            const newPassword = document.getElementById('userNewPassword').value;
+            const confirmPassword = document.getElementById('userConfirmNewPassword').value;
+            const passwordError = document.getElementById('userNewPasswordError');
+            const confirmError = document.getElementById('userConfirmNewPasswordError');
+            const generalError = document.getElementById('userForgotGeneralError');
+
+            passwordError.style.display = 'none';
+            confirmError.style.display = 'none';
+            generalError.style.display = 'none';
+
+            // Validation
+            if (!newPassword || newPassword.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+                passwordError.style.display = 'block';
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                confirmError.textContent = 'Passwords do not match';
+                confirmError.style.display = 'block';
+                return;
+            }
+
+            // In production, send to backend: POST /api/users/reset-password
+            const email = document.getElementById('forgotUserEmail').value;
+            console.log('Resetting password for:', email, 'New password:', newPassword);
+
+            // Show success
+            document.getElementById('userForgotStep3').style.display = 'none';
+            document.getElementById('userForgotSuccess').style.display = 'block';
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                closeForgotPasswordModal();
+            }, 2000);
+        }
+
+        // Handle admin password reset
+        function handleAdminForgotPassword(event) {
+            event.preventDefault();
+
+            const newPassword = document.getElementById('adminNewPassword').value;
+            const confirmPassword = document.getElementById('adminConfirmNewPassword').value;
+            const passwordError = document.getElementById('adminNewPasswordError');
+            const confirmError = document.getElementById('adminConfirmNewPasswordError');
+            const generalError = document.getElementById('adminForgotGeneralError');
+
+            passwordError.style.display = 'none';
+            confirmError.style.display = 'none';
+            generalError.style.display = 'none';
+
+            // Validation
+            if (!newPassword || newPassword.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+                passwordError.style.display = 'block';
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                confirmError.textContent = 'Passwords do not match';
+                confirmError.style.display = 'block';
+                return;
+            }
+
+            // In production, send to backend: POST /api/admins/reset-password
+            const email = document.getElementById('forgotAdminEmail').value;
+            console.log('Resetting password for admin:', email, 'New password:', newPassword);
+
+            // Show success
+            document.getElementById('adminForgotStep3').style.display = 'none';
+            document.getElementById('adminForgotSuccess').style.display = 'block';
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                closeForgotPasswordModal();
+            }, 2000);
+        }
+
+        // Toggle signup modal
+        function toggleSignupModal(event) {
+            if (event) event.preventDefault();
+            const modal = document.getElementById('signupModal');
+            modal.classList.toggle('active');
+
+            // Clear form when opening
+            if (modal.classList.contains('active')) {
+                document.getElementById('signupForm').reset();
+                clearSignupErrors();
+            }
+        }
+
+        // Toggle admin signup modal
+        function toggleAdminSignupModal(event) {
+            if (event) event.preventDefault();
+            const modal = document.getElementById('adminSignupModal');
+            modal.classList.toggle('active');
+
+            // Clear form when opening
+            if (modal.classList.contains('active')) {
+                document.getElementById('adminSignupForm').reset();
+                clearAdminSignupErrors();
+            }
+        }
+
+        // Handle signup with database
+        function handleSignup(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('signupFullName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            // Clear previous errors
+            clearSignupErrors();
+
+            // Validation
+            if (!fullName) {
+                showSignupError('fullNameError', 'Full name is required');
+                return;
+            }
+
+            if (fullName.length < 3) {
+                showSignupError('fullNameError', 'Full name must be at least 3 characters');
+                return;
+            }
+
+            if (!email) {
+                showSignupError('signupEmailError', 'Email is required');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showSignupError('signupEmailError', 'Please enter a valid email');
+                return;
+            }
+
+            if (!password) {
+                showSignupError('signupPasswordError', 'Password is required');
+                return;
+            }
+
+            if (password.length < 6) {
+                showSignupError('signupPasswordError', 'Password must be at least 6 characters');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showSignupError('signupConfirmError', 'Passwords do not match');
+                return;
+            }
+
+            // Show loading
+            const loading = document.getElementById('signupLoading');
+            const signupBtn = document.getElementById('signupBtn');
+            loading.style.display = 'block';
+            signupBtn.disabled = true;
+
+            // Send signup request to backend
+            const signupData = {
+                fullName: fullName,
+                email: email,
+                phoneNumber: phone || null,
+                password: password
+            };
+
+            fetch(`${API_USER_URL}/signup`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(signupData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    loading.style.display = 'none';
+                    signupBtn.disabled = false;
+
+                    if (data.success) {
+                        // Show success message
+                        const successMsg = document.getElementById('signupSuccessMessage');
+                        successMsg.textContent = 'Account created successfully! Logging you in...';
+                        successMsg.style.display = 'block';
+
+                        // Auto login
+                        setTimeout(() => {
+                            // Store user session
+                            localStorage.setItem('currentUser', JSON.stringify({
+                                userId: data.userId,
+                                email: data.email,
+                                name: data.name,
+                                loginTime: new Date().toISOString()
+                            }));
+
+                            // Redirect to map
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    } else {
+                        showSignupError('signupGeneralError', data.message || 'Signup failed. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Signup error:', error);
+                    loading.style.display = 'none';
+                    signupBtn.disabled = false;
+                    showSignupError('signupGeneralError', 'Network error. Please check if backend is running on http://localhost:8080');
+                });
+        }
+
+        // Handle admin signup with database
+        function handleAdminSignup(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('adminSignupFullName').value.trim();
+            const email = document.getElementById('adminSignupEmail').value.trim();
+            const phone = document.getElementById('adminSignupPhone').value.trim();
+            const dept = document.getElementById('adminSignupDept').value.trim();
+            const password = document.getElementById('adminSignupPassword').value;
+            const confirmPassword = document.getElementById('adminSignupConfirmPassword').value;
+
+            // Clear previous errors
+            clearAdminSignupErrors();
+
+            // Validation
+            if (!fullName) {
+                showAdminSignupError('adminFullNameError', 'Full name is required');
+                return;
+            }
+
+            if (fullName.length < 3) {
+                showAdminSignupError('adminFullNameError', 'Full name must be at least 3 characters');
+                return;
+            }
+
+            if (!email) {
+                showAdminSignupError('adminSignupEmailError', 'Email is required');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showAdminSignupError('adminSignupEmailError', 'Please enter a valid email');
+                return;
+            }
+
+            if (!dept) {
+                showAdminSignupError('adminFullNameError', 'Department is required');
+                return;
+            }
+
+            if (!password) {
+                showAdminSignupError('adminSignupPasswordError', 'Password is required');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAdminSignupError('adminSignupPasswordError', 'Password must be at least 6 characters');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAdminSignupError('adminSignupConfirmError', 'Passwords do not match');
+                return;
+            }
+
+            // Show loading
+            const loading = document.getElementById('adminSignupLoading');
+            const signupBtn = document.getElementById('adminSignupBtn');
+            loading.style.display = 'block';
+            signupBtn.disabled = true;
+
+            // Send admin signup request to backend
+            const signupData = {
+                fullName: fullName,
+                email: email,
+                phoneNumber: phone || null,
+                department: dept,
+                password: password
+            };
+
+            fetch(`${API_ADMIN_URL}/signup`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(signupData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    loading.style.display = 'none';
+                    signupBtn.disabled = false;
+
+                    if (data.success) {
+                        // Show success message
+                        const successMsg = document.getElementById('adminSignupSuccessMessage');
+                        successMsg.textContent = 'Admin account created successfully! Logging you in...';
+                        successMsg.style.display = 'block';
+
+                        // Auto login
+                        setTimeout(() => {
+                            // Store admin session
+                            localStorage.setItem('currentUser', JSON.stringify({
+                                adminId: data.adminId,
+                                email: data.email,
+                                name: data.name,
+                                role: 'admin',
+                                department: dept,
+                                loginTime: new Date().toISOString()
+                            }));
+
+                            // Redirect to dashboard
+                            window.location.href = 'dashboard.html';
+                        }, 1500);
+                    } else {
+                        showAdminSignupError('adminSignupGeneralError', data.message || 'Admin signup failed. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Admin signup error:', error);
+                    loading.style.display = 'none';
+                    signupBtn.disabled = false;
+                    showAdminSignupError('adminSignupGeneralError', 'Network error. Please check if backend is running.');
+                });
+        }
+
+        function clearSignupErrors() {
+            const errorElements = document.querySelectorAll('.signup-form .error-message');
+            errorElements.forEach(el => el.style.display = 'none');
+        }
+
+        function showSignupError(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+        }
+
+        function clearAdminSignupErrors() {
+            const errorElements = document.querySelectorAll('#adminSignupForm .error-message');
+            errorElements.forEach(el => el.style.display = 'none');
+        }
+
+        function showAdminSignupError(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+        }
+
+        // Auto-fill demo credentials if in development
+        window.addEventListener('DOMContentLoaded', () => {
+            const isDev = localStorage.getItem('isDevelopment') === 'true';
+            if (isDev) {
+                document.getElementById('email').value = DEMO_USER.email;
+                document.getElementById('password').value = DEMO_USER.password;
+            }
+        });
+    </script>
+</body>
+
+</html>

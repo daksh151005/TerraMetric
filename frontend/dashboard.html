@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>TerraMetric — Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+        }
+
+        .refresh-btn {
+            padding: 10px 20px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .refresh-btn:hover {
+            background: #2563eb;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.agriculture {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .stat-card.residential {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        .stat-card.commercial {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .charts-full {
+            grid-column: 1 / -1;
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--bg-tertiary);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        tr:hover {
+            background: var(--bg-hover);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .category-badge.agriculture {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .category-badge.residential {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--info-color);
+            border: 1px solid var(--info-color);
+        }
+
+        .category-badge.commercial {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+
+        .last-updated {
+            text-align: right;
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">🗺️ TerraMetric Admin</div>
+        <div class="topbar-right">
+            <span id="userDisplay" class="user-display">Admin Dashboard</span>
+            <button id="logoutBtn" class="btn small" onclick="logout()" style="display:none;">Logout</button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+
+        <a href="index.html" class="back-link">← Back to Map</a>
+
+        <div class="dashboard-header">
+            <div>
+                <h1>📊 Analytics Dashboard</h1>
+                <p style="color: #6b7280; margin: 5px 0 0 0;">Real-time plot analytics and statistics</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="refresh-btn" onclick="loadDashboardData()">🔄 Refresh</button>
+                <button class="refresh-btn" onclick="window.ThemeManager.toggle(); window.ThemeManager.update();"
+                    data-theme-toggle style="min-width: 100px;">🌙 Dark</button>
+            </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-label">Total Plots</div>
+                <div class="stat-number" id="totalPlots">0</div>
+                <div class="last-updated">Updated: <span id="lastUpdateTime">Just now</span></div>
+            </div>
+
+            <div class="stat-card agriculture">
+                <div class="stat-label">Agriculture</div>
+                <div class="stat-number" id="agricultureCount">0</div>
+                <div id="agricultureArea" style="font-size: 12px; opacity: 0.9;">0 sqft</div>
+            </div>
+
+            <div class="stat-card residential">
+                <div class="stat-label">Residential</div>
+                <div class="stat-number" id="residentialCount">0</div>
+                <div id="residentialArea" style="font-size: 12px; opacity: 0.9;">0 sqft</div>
+            </div>
+
+            <div class="stat-card commercial">
+                <div class="stat-label">Commercial</div>
+                <div class="stat-number" id="commercialCount">0</div>
+                <div id="commercialArea" style="font-size: 12px; opacity: 0.9;">0 sqft</div>
+            </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3 style="margin-top: 0;">📈 Category Distribution</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-top: 0;">📊 Plot Count by Category</h3>
+                <canvas id="countChart"></canvas>
+            </div>
+
+            <div class="chart-container charts-full">
+                <h3 style="margin-top: 0;">🏘️ Total Area by Category</h3>
+                <canvas id="areaChart"></canvas>
+            </div>
+        </div>
+
+        <!-- RECENT PLOTS TABLE -->
+        <div class="table-container">
+            <h3 style="margin-top: 0;">📋 Recent Plots</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plot #</th>
+                        <th>Owner Name</th>
+                        <th>Phone</th>
+                        <th>Category</th>
+                        <th>Area (sqft)</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody id="recentPlotsTable">
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-tertiary);">Loading plots...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // Require auth on this page
+        checkAuth();
+
+        let categoryChart, countChart, areaChart;
+
+        // Load dashboard data on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDashboardData();
+            // Auto-refresh every 30 seconds
+            setInterval(loadDashboardData, 30000);
+        });
+
+        async function loadDashboardData() {
+            try {
+                const res = await fetch('http://localhost:8080/api/plots');
+                const plots = await res.json();
+
+                updateStatCards(plots);
+                updateCharts(plots);
+                updateRecentPlotsTable(plots);
+                updateLastUpdatedTime();
+
+            } catch (err) {
+                console.error('Error loading dashboard data:', err);
+            }
+        }
+
+        function updateStatCards(plots) {
+            const agriculture = plots.filter(p => p.category === 'agriculture');
+            const residential = plots.filter(p => p.category === 'residential');
+            const commercial = plots.filter(p => p.category === 'commercial');
+
+            const agricultureArea = agriculture.reduce((sum, p) => sum + (p.area || 0), 0);
+            const residentialArea = residential.reduce((sum, p) => sum + (p.area || 0), 0);
+            const commercialArea = commercial.reduce((sum, p) => sum + (p.area || 0), 0);
+
+            document.getElementById('totalPlots').textContent = plots.length;
+            document.getElementById('agricultureCount').textContent = agriculture.length;
+            document.getElementById('agricultureArea').textContent = agricultureArea.toFixed(0) + ' sqft';
+            document.getElementById('residentialCount').textContent = residential.length;
+            document.getElementById('residentialArea').textContent = residentialArea.toFixed(0) + ' sqft';
+            document.getElementById('commercialCount').textContent = commercial.length;
+            document.getElementById('commercialArea').textContent = commercialArea.toFixed(0) + ' sqft';
+        }
+
+        function updateCharts(plots) {
+            const agriculture = plots.filter(p => p.category === 'agriculture').length;
+            const residential = plots.filter(p => p.category === 'residential').length;
+            const commercial = plots.filter(p => p.category === 'commercial').length;
+
+            const agricultureArea = plots.filter(p => p.category === 'agriculture').reduce((sum, p) => sum + (p.area || 0), 0);
+            const residentialArea = plots.filter(p => p.category === 'residential').reduce((sum, p) => sum + (p.area || 0), 0);
+            const commercialArea = plots.filter(p => p.category === 'commercial').reduce((sum, p) => sum + (p.area || 0), 0);
+
+            const ctx1 = document.getElementById('categoryChart').getContext('2d');
+            const ctx2 = document.getElementById('countChart').getContext('2d');
+            const ctx3 = document.getElementById('areaChart').getContext('2d');
+
+            // Destroy existing charts if they exist
+            if (categoryChart) categoryChart.destroy();
+            if (countChart) countChart.destroy();
+            if (areaChart) areaChart.destroy();
+
+            // Category Distribution (Pie)
+            categoryChart = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Agriculture', 'Residential', 'Commercial'],
+                    datasets: [{
+                        data: [agriculture, residential, commercial],
+                        backgroundColor: ['#10b981', '#2563eb', '#dc2626'],
+                        borderColor: ['#047857', '#1e40af', '#991b1b'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Count by Category (Bar)
+            countChart = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Agriculture', 'Residential', 'Commercial'],
+                    datasets: [{
+                        label: 'Number of Plots',
+                        data: [agriculture, residential, commercial],
+                        backgroundColor: ['#10b981', '#2563eb', '#dc2626'],
+                        borderColor: ['#047857', '#1e40af', '#991b1b'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Area by Category (Line)
+            areaChart = new Chart(ctx3, {
+                type: 'line',
+                data: {
+                    labels: ['Agriculture', 'Residential', 'Commercial'],
+                    datasets: [{
+                        label: 'Total Area (sqft)',
+                        data: [agricultureArea, residentialArea, commercialArea],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#3b82f6',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    },
+                    plugins: {
+                        legend: { display: true }
+                    }
+                }
+            });
+        }
+
+        function updateRecentPlotsTable(plots) {
+            const tbody = document.getElementById('recentPlotsTable');
+            const recentPlots = plots.slice(-10).reverse();
+
+            tbody.innerHTML = recentPlots.length === 0
+                ? '<tr><td colspan="6" style="text-align: center; color: #9ca3af;">No plots yet</td></tr>'
+                : recentPlots.map(plot => `
+                    <tr>
+                        <td><strong>${plot.plotNumber || 'N/A'}</strong></td>
+                        <td>${plot.ownerName || '—'}</td>
+                        <td>${plot.phoneNumber || '—'}</td>
+                        <td><span class="category-badge ${plot.category || 'agriculture'}">${(plot.category || 'Agriculture').toUpperCase()}</span></td>
+                        <td>${(plot.area || 0).toFixed(2)}</td>
+                        <td>${new Date().toLocaleDateString()}</td>
+                    </tr>
+                `).join('');
+        }
+
+        function updateLastUpdatedTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            document.getElementById('lastUpdateTime').textContent = timeStr;
+        }
+    </script>
+
+</body>
+
+</html>
