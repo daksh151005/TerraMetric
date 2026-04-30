@@ -37,7 +37,7 @@ A comprehensive full-stack land management and GIS application built with **Spri
 
 ---
 
-## Features
+### Features
 
 ### User Features
 - Secure user registration and login
